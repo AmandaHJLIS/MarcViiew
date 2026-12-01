@@ -13,7 +13,7 @@ The project is designed as an experimental library and information science proje
 For additional information, please visit:
 https://amandahjlis.github.io/
 
-> **Branch note:** This README describes the **`imported-records-template` experimental branch**. It is ahead of `main` and is used for developing, testing, and validating catalogue, storage-discovery, imported-record, and Wii-specific functionality before changes are considered for the stable branch.
+> **Branch note:** This README describes the **`ui-font-testing` experimental branch**. It is ahead of `main` and is used for developing, testing, and validating catalogue, storage-discovery, imported-record, and Wii-specific functionality before changes are considered for the stable branch.
 
 ## License
 
