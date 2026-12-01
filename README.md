@@ -13,7 +13,7 @@ The project is designed as an experimental library and information science proje
 For additional information, please visit:
 https://amandahjlis.github.io/
 
-> **Branch note:** This README describes the **`ui-font-testing` experimental branch**. It is ahead of `main` and is used for developing, testing, and validating catalogue, storage-discovery, imported-record, and Wii-specific functionality before changes are considered for the stable branch.
+> **Branch note:** This README describes the **`ui-font-testing` experimental branch**. This branch focuses on developing and validating MarcViiew's user interface, including a shared font and rendering system intended for use throughout the application. Its scope covers the full UI: NAND and title browsing, TMD and WiiWare/Virtual Console metadata, MARC record views, menus, buttons, headers, dialogs, file browsing, and status and error messages. It is an environment for experimenting with consistent typography, text rendering, and UI presentation before changes are considered for the stable branch.
 
 ## License
 
