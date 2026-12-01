@@ -13,7 +13,7 @@ The project is designed as an experimental library and information science proje
 For additional information, please visit:
 https://amandahjlis.github.io/
 
-> **DISCLAIMER:** Due to Vwii IOS patching limitations, the NAND navigational reader may be limited to what it can do. For inspecting Wiiware, VC and Wii channel directory content, it is recommended to either use a real Wii or emulate through Dolphin. 
+> **DISCLAIMER:** Due to Vwii IOS patching limitations, the NAND navigational reader may be limited to what it can do. For inspecting Wiiware, VC and Wii channel directory content, it is recommended to either use a real Wii or emulate through Dolphin.
 
 <img width="249" height="233" alt="MarcViiewExperimental" src="https://github.com/user-attachments/assets/8a00d282-8c43-45c1-a35a-62942503e5f0" />
 
@@ -54,6 +54,7 @@ WDRD is not intended to replace MARC 21, RDA, or other general cataloguing stand
 WDRD is still under active development. It is an independent project and is not an official Library of Congress, MARC 21, RDA, AACR2, PREMIS, Nintendo, or industry standard.
 
 For the WDRD metadata framework profile, see the [WDRD documentation POF Profile](WDRDdocumentationPOF.MD).
+
 ## Wiiext
 
 <img width="289" height="102" alt="Wii-Logo" src="https://github.com/user-attachments/assets/1077167d-ca67-45e8-bb7b-81f281b966ef" />
@@ -109,17 +110,17 @@ ViiewLib remains under active development and does not currently claim complete 
 
 **ViiewLib:**
 
-https://github.com/AmandaHJLIS/ViiewLib
+https://github.com/AmandaHJLIS/Viiewlib
 
 ## Wii NAND, WiiWare and Virtual Console Research
 
-For documentation on MarcViiew's ongoing research regarding MarcViiew implementation behaviour, hardware observations, unresolved hypotheses and downloadable-title suport.
+For documentation on MarcViiew's ongoing research regarding MarcViiew implementation behaviour, hardware observations, unresolved hypotheses and downloadable-title support.
 
 Please visit, [Wii NAND, WiiWare and Virtual Console Research](docs/WII_NAND_RESEARCH.md).
 
 ## Game Metadata
 
-MarcViiew currently uses a locally stored database generated from GameTDB data. The database contains information for over 10,000 Wii game records and provides the metadata used by MarcViiew to identify and describe known games.
+MarcViiew currently uses a locally stored database generated from GameTDB data. The database contains information for over 10,000 Wii game records and provides the metadata used by MarcViiew on the Wii.
 
 GameTDB provides information including game IDs, titles, publishers, developers, release dates, regions, genres, and synopses. The GameTDB data is processed into a format that can be used by MarcViiew on the Wii.
 
@@ -338,30 +339,133 @@ The `main` branch contains the hardware-tested 0.7.1-beta milestone.
 
 MarcViiew contains functional MARC 21 and ISO 2709 support through ViiewLib, including `.mrc` encoding and Wii hardware testing. However, the MARC 21 and ISO 2709 implementation is still under active development and should not be considered a complete implementation of either standard or production-ready LMS software.
 
-## Setup
+## Building from Source
 
-The 0.7.1-beta release uses the standard Wii application setup.
+The instructions below describe how to build the **main Wii application** from source on a development machine. They are based on the Makefiles currently included in MarcViiew and ViiewLib.
 
-1. Build the Wii application using the project's devkitPPC/libogc development environment.
+### Requirements
 
-2. Copy the application to:
+Install the following before building:
 
-   ```text
-   sd:/apps/marcviiew/
-   ```
+* **devkitPro** with the **devkitPPC** Wii toolchain.
+* **libogc** and the Wii development rules supplied by the devkitPro installation.
+* **GNU Make**.
+* **Git**.
+* **ViiewLib**, built for the Wii target (instructions below).
 
-3. Copy the database files to the root of the SD card:
+On Windows, use the devkitPro MSYS2 development shell so that the devkitPro environment variables and GNU build tools are available. On Linux, use a configured devkitPro environment.
 
-   ```text
-   sd:/marcviiew_games.txt
-   sd:/marcviiew_marc.txt
-   ```
+The `DEVKITPPC` environment variable must point to the devkitPPC installation. The MarcViiew Makefile uses `$(DEVKITPPC)/wii_rules` and the devkitPPC compiler and linker tools.
 
-4. Connect any SD/USB storage containing the Wii software you want MarcViiew to scan.
+### 1. Clone the repositories
 
-5. Open the Homebrew Channel and launch MarcViiew.
+MarcViiew's Makefile expects ViiewLib to be located in a sibling directory named `viiewlib`. Clone both repositories under the same parent directory:
 
-The 0.7.1-beta milestone has been built and tested on real Wii hardware; hardware testing is recommended after future source builds.
+```bash
+mkdir marcviiew-development
+cd marcviiew-development
+
+git clone https://github.com/AmandaHJLIS/MarcViiew.git
+git clone https://github.com/AmandaHJLIS/Viiewlib.git viiewlib
+```
+
+The resulting directory layout should be:
+
+```text
+marcviiew-development/
+├── MarcViiew/
+│   └── wii-lms/
+└── viiewlib/
+```
+
+Keep this directory relationship intact: the MarcViiew Makefile references ViiewLib through `../viiewlib`.
+
+### 2. Build ViiewLib for Wii
+
+From the `viiewlib` directory, run:
+
+```bash
+cd viiewlib
+make wii
+```
+
+This invokes the Wii cross-compiler from `DEVKITPPC` and produces:
+
+```text
+libviiewlib_wii.a
+```
+
+Return to the MarcViiew application directory:
+
+```bash
+cd ../MarcViiew/wii-lms
+```
+
+### 3. Build MarcViiew
+
+With ViiewLib built and the required devkitPro environment available, run:
+
+```bash
+make
+```
+
+The application Makefile builds the Wii executable and its intermediate ELF output. The expected application outputs are:
+
+```text
+wii-lms.dol
+wii-lms.elf
+```
+
+The Makefile also creates a `build/` directory for object files and intermediate build files.
+
+If Make reports that `DEVKITPPC` is not set, open a correctly configured devkitPro shell or configure the environment variable to point to your devkitPPC installation. If the build cannot find `wii_rules`, check that the Wii devkitPro toolchain and its build rules are installed.
+
+### 4. Install on an SD card
+
+Create an application directory on the Wii SD card:
+
+```text
+sd:/apps/marcviiew/
+```
+
+Copy the compiled `wii-lms.dol` into this directory and rename it to `boot.dol`:
+
+```text
+sd:/apps/marcviiew/boot.dol
+```
+
+Copy the runtime database files to the root of the SD card:
+
+```text
+sd:/marcviiew_games.txt
+sd:/marcviiew_marc.txt
+```
+
+Connect any SD/USB storage containing the Wii software you want MarcViiew to scan, then launch MarcViiew through the Homebrew Channel.
+
+### 5. Clean build outputs
+
+To remove generated object files and application executables, run the following from `MarcViiew/wii-lms`:
+
+```bash
+make clean
+```
+
+To remove ViiewLib's generated Wii and desktop build outputs, run the following from the `viiewlib` directory:
+
+```bash
+make clean
+```
+
+Rebuild ViiewLib with `make wii` before rebuilding MarcViiew.
+
+### Build notes
+
+* Build ViiewLib for Wii before building MarcViiew; the application links against `libviiewlib_wii.a`.
+* The application Makefile expects the ViiewLib repository at `../viiewlib` relative to `wii-lms`.
+* The compiled `.dol` is named `wii-lms.dol`; rename it to `boot.dol` when installing it for the Homebrew Channel.
+* The database files are runtime data and are not generated by the compilation steps above.
+* A successful build does not replace testing on real Wii hardware. The current 0.7.1-beta milestone has been built and tested on real hardware; hardware testing is recommended after source changes.
 
 ## Development Notes
 
