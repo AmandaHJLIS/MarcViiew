@@ -506,6 +506,10 @@ Lilyflower — for extensively testing MarcViiew on vWii and providing external 
 informed by existing academic literature and professional
 publications.
 
+Learn Cataloging the RDA Way International Edition - Lynn F.
+
+Learn Library of Congress Subject Access - Lynn F, Helen R.
+
 Metadata for Digital Collections - Miller, S. J. / American Library Association.
 
-Cognitive Psychology for Dummies - Peter J. Hills, J. Michael Pake
+Cognitive Psychology for Dummies - Peter J. Hills, J. Michael Pake.
