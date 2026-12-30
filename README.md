@@ -499,3 +499,9 @@ ISO/TC 46 — for ISO 2709, Information and documentation — Format for informa
 dborth/libgui — for providing the necessary UI framework, later being used as a compatibility layer.
 
 Lilyflower — for extensively testing MarcViiew on vWii and providing external `.mrc` files.
+
+## Acknowledgements and Intellectual Influences
+
+Metadata for Digital Collections - Miller, S. J. / American Library Association.
+
+Cognitive Psychology for Dummies - Peter J. Hills, J. Michael Pake
