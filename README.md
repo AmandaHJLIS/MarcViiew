@@ -512,4 +512,4 @@ Learn Library of Congress Subject Access International Edition - Lynn F, Helen R
 
 Metadata for Digital Collections Second Edition - Miller, S. J. / American Library Association.
 
-Cognitive Psychology for Dummies - Peter J. Hills, J. Michael Pake.
+Cognitive Psychology for Dummies - Peter J. Hills, J. Michael P.
