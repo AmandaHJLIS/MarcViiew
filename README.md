@@ -502,6 +502,10 @@ Lilyflower — for extensively testing MarcViiew on vWii and providing external 
 
 ## Acknowledgements and Intellectual Influences
 
+MarcViiew's development and educational philosophy have been
+informed by existing academic literature and professional
+publications.
+
 Metadata for Digital Collections - Miller, S. J. / American Library Association.
 
 Cognitive Psychology for Dummies - Peter J. Hills, J. Michael Pake
